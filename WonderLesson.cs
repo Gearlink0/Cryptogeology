@@ -53,8 +53,12 @@ namespace XRL.World.Parts
         if (Subject != null && Subject.IsPlayer())
         {
           Zone CurrentZone = Subject.CurrentCell.ParentZone;
-          Stomach Stomach = (Stomach) Subject.GetPart("Stomach");
-          if (!CurrentZone.IsWorldMap() && Stomach.HungerLevel == 0)
+#if BUILD_2_0_213
+          bool sated = (Nutrition.GetStage(Subject) ?? Nutrition.Sated) == Nutrition.Sated;
+#else
+          bool sated = Subject.GetPart<Stomach>()?.HungerLevel == 0;
+#endif
+          if (!CurrentZone.IsWorldMap() && sated)
           {
             if (this.Visited.ContainsKey(CurrentZone.ZoneID))
               return true;

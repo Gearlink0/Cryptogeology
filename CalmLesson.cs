@@ -93,7 +93,7 @@ namespace XRL.World.Parts
     {
       StringBuilder stringBuilder = new StringBuilder();
       stringBuilder.Append("Provides ").Append(PercentageReduction).Append("% reduction in the ");
-      List<string> words = this.IncludeAbilities.CachedCommaExpansion();
+      var words = this.IncludeAbilities.CachedCommaExpansion();
       stringBuilder.Append(words.Count == 1 ? "cooldown of the ability " : "cooldowns of the abilities ");
       stringBuilder.Append(ColorUtility.StripFormatting(words.Count == 1 ? words[0] : Grammar.MakeAndList(words)));
       stringBuilder.Append('.');
